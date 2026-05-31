@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan OOP Dart</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#ffe6f2;
+    color:#4a0d33;
+}
+
+/* HEADER */
+
+header{
+    width:100%;
+    background:#ffb3d9;
+    padding:25px 10px;
+    text-align:center;
+}
+
+header h1{
+    margin:0;
+}
+
+header p{
+    margin:5px 0;
+    font-weight:bold;
+}
+
+/* CONTAINER UTAMA */
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:30px auto;
+    
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.container + .container{
+    margin-top:50px;
+}
+
+/* JUDUL */
+
+h2{
+    color:#cc0066;
+    margin-top:35px;
+}
+
+/* SECTION TOPIK */
+
+.topik-section{
+    margin-bottom:40px;
+    border-bottom:1px dashed #ffb3d9;
+    padding-bottom:25px;
+}
+
+.topik-judul{
+    color:#cc0066;
+    font-size:1.4rem;
+    border-left:6px solid #ff99cc;
+    padding-left:15px;
+    margin-bottom:10px;
+}
+
+.topik-penjelasan{
+    background:#fff0f7;
+    padding:12px 18px;
+    border-radius:12px;
+    margin:10px 0 15px 0;
+    line-height:1.6;
+}
+
+/* KODE */
+
+.code-block{
+    background:#2d0a1f;
+    color:#ffe6f2;
+    font-family:'Courier New', monospace;
+    font-size:0.85rem;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid #ff99cc;
+    overflow-x:auto;
+    white-space:pre;
+}
+
+/* TOMBOL */
+
+.btn-popup{
+    background:#cc0066;
+    color:white;
+    border:none;
+    padding:8px 20px;
+    border-radius:30px;
+    cursor:pointer;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.btn-popup:hover{
+    background:#a30552;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:15px;
+    background:#ffb3d9;
+    margin-top:40px;
+}
+
+/* MODAL DARTPAD */
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:1000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+}
+
+.modal-content{
+    position:relative;
+    margin:5% auto;
+    width:90%;
+    height:85%;
+    max-width:1200px;
+    background:white;
+    border-radius:12px;
+    padding:10px;
+}
+
+.modal-content iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+.close-btn{
+    position:absolute;
+    right:-10px;
+    top:-15px;
+    background:#cc0066;
+    color:white;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+<header>
+    <h1>Factory Constructors</h1>
+    <p>Nama: Nabilah Cahya Suci</p>
+    <p>NIM: 251410018</p>
+    <p>Kelas: SI2A</p>
+</header>
+
+<div class="container">
+<div class="topik-section">
+    <h3 class="topik-judul">🔹 ConnectionFactory dengan pooling koneksi database</h3>
+    <div class="topik-penjelasan">
+    ConnectionFactory dengan pooling koneksi database adalah teknik untuk mengelola koneksi database dengan cara menyimpan koneksi yang sudah dibuat dan menggunakannya kembali saat dibutuhkan. Tujuannya agar program lebih efisien karena tidak perlu membuat koneksi baru berulang kali.
+    </div>
+  
+    <div class="code-block">
+// Nama : Nabilah cahya suci
+// NIM  : 251410018
+// Kelas : SI2A
+
+class DatabaseConnection {
+  final String host;
+
+  DatabaseConnection._(this.host);
+
+  void connect() {
+    print("Terhubung ke database: $host");
+  }
+}
+
+class ConnectionFactory {
+  static final Map<String, DatabaseConnection> _pool = {};
+
+  factory ConnectionFactory(String host) {
+    throw UnsupportedError("Gunakan getConnection()");
+  }
+
+  static DatabaseConnection getConnection(String host) {
+    if (_pool.containsKey(host)) {
+      print("Menggunakan koneksi dari pool");
+      return _pool[host]!;
+    }
+
+    print("Membuat koneksi baru");
+    var connection = DatabaseConnection._(host);
+    _pool[host] = connection;
+    return connection;
+  }
+}
+
+void main() {
+  var c1 = ConnectionFactory.getConnection("localhost");
+  var c2 = ConnectionFactory.getConnection("localhost");
+
+  c1.connect();
+  c2.connect();
+
+  print(identical(c1, c2));
+}
+    </div>
+    <!-- TOMBOL IFRAME -->
+    <button class="btn-popup" onclick="openDartPad('5fae5a0f7e9a052b2292bf5420189456')">▶ Jalankan Kode di DartPad</button>
+</div>
+    
+<div class="container">
+<div class="topik-section">
+    <h3 class="topik-judul">🔹 NotificationFactory memilih subclass berdasarkan platform</h3>
+    <div class="topik-penjelasan">
+    NotificationFactory adalah factory constructor yang memilih dan membuat objek subclass yang sesuai berdasarkan platform yang digunakan, seperti Android, iOS, atau Web. Dengan cara ini, pembuatan notifikasi menjadi lebih mudah dan terstruktur.
+    </div>
+  
+    <div class="code-block">
+// Nama : Nabilah Cahya Suci
+// NIM  : 251410018
+// Kelas: SI2A
+
+abstract class Notification {
+  void send(String message);
+
+  factory Notification(String platform) {
+    switch (platform.toLowerCase()) {
+      case "android":
+        return AndroidNotification();
+      case "ios":
+        return IOSNotification();
+      default:
+        return WebNotification();
+    }
+  }
+}
+
+class AndroidNotification implements Notification {
+  @override
+  void send(String message) {
+    print("Android: $message");
+  }
+}
+
+class IOSNotification implements Notification {
+  @override
+  void send(String message) {
+    print("iOS: $message");
+  }
+}
+
+class WebNotification implements Notification {
+  @override
+  void send(String message) {
+    print("Web: $message");
+  }
+}
+
+void main() {
+  var notif1 = Notification("android");
+  var notif2 = Notification("ios");
+  var notif3 = Notification("web");
+
+  notif1.send("Pesan Android");
+  notif2.send("Pesan iOS");
+  notif3.send("Pesan Web");
+}
+
+    </div>
+    <!-- TOMBOL IFRAME -->
+    <button class="btn-popup" onclick="openDartPad('9ed7732b442e6e9e49a67c6e92abc8f5')">▶ Jalankan Kode di DartPad</button>
+</div>
+
+
+<div class="container">
+<div class="topik-section">
+    <h3 class="topik-judul">🔹 ShapeFactory dengan cache untuk shapes yang sama</h3>
+    <div class="topik-penjelasan">
+    ShapeFactory dengan cache untuk shapes yang sama adalah factory yang menyimpan objek shape yang sudah dibuat. Jika shape yang sama diminta kembali, factory akan mengembalikan objek yang sudah ada sehingga lebih hemat memori dan efisien.
+  
+    <div class="code-block">
+// Nama : Nabilah Cahya Suci
+// NIM  : 251410018
+// Kelas: SI2A
+
+class Shape {
+  final String type;
+
+  Shape._(this.type);
+
+  static final Map<String, Shape> _cache = {};
+
+  factory Shape(String type) {
+    if (_cache.containsKey(type)) {
+      print("Menggunakan shape dari cache");
+      return _cache[type]!;
+    }
+
+    print("Membuat shape baru");
+    var shape = Shape._(type);
+    _cache[type] = shape;
+
+    return shape;
+  }
+
+  void draw() {
+    print("Menggambar $type");
+  }
+}
+
+void main() {
+  var s1 = Shape("Circle");
+  var s2 = Shape("Circle");
+
+  s1.draw();
+  s2.draw();
+
+  print(identical(s1, s2));
+}
+    </div>
+    <!-- TOMBOL IFRAME -->
+    <button class="btn-popup" onclick="openDartPad('8877b2b796568d668087a1999ba46b4f')">▶ Jalankan Kode di DartPad</button>
+</div>
+
+<div class="container">
+<div class="topik-section">
+    <h3 class="topik-judul">🔹 Challenge: AnimalFactory</h3>
+    <div class="topik-penjelasan">
+    AnimalFactory adalah factory constructor yang digunakan untuk membuat berbagai jenis hewan berdasarkan input. Factory ini juga menerapkan validasi data, memilih subclass yang sesuai, dan menggunakan cache agar objek hewan yang sama tidak dibuat berulang kali.
+  
+    <div class="code-block">
+// Nama : Nabilah Cahya Suci
+// NIM  : 251410018
+// Kelas: SI2A
+
+abstract class Animal {
+  String get name;
+  void sound();
+
+  static final Map<String, Animal> _cache = {};
+
+  factory Animal(String type, String name) {
+    if (name.isEmpty) {
+      throw ArgumentError("Nama hewan tidak boleh kosong");
+    }
+
+    String key = "$type-$name";
+
+    if (_cache.containsKey(key)) {
+      print("Mengambil hewan dari cache");
+      return _cache[key]!;
+    }
+
+    Animal animal;
+
+    switch (type.toLowerCase()) {
+      case "cat":
+        animal = Cat(name);
+        break;
+
+      case "dog":
+        animal = Dog(name);
+        break;
+
+      default:
+        throw ArgumentError("Jenis hewan tidak dikenal");
+    }
+
+    _cache[key] = animal;
+    return animal;
+  }
+}
+
+class Cat implements Animal {
+  @override
+  final String name;
+
+  Cat(this.name);
+
+  @override
+  void sound() {
+    print("$name : Meong");
+  }
+}
+
+class Dog implements Animal {
+  @override
+  final String name;
+
+  Dog(this.name);
+
+  @override
+  void sound() {
+    print("$name : Guk Guk");
+  }
+}
+
+void main() {
+  var a1 = Animal("cat", "Milo");
+  var a2 = Animal("cat", "Milo");
+  var a3 = Animal("dog", "Buddy");
+
+  a1.sound();
+  a3.sound();
+
+  print(identical(a1, a2)); 
+}
+    </div>
+    <!-- TOMBOL IFRAME -->
+    <button class="btn-popup" onclick="openDartPad('167eea66c3061a40e8202cce3475dd16')">▶ Jalankan Kode di DartPad</button>
+</div>
+
+
+<div class="topik-section">
+    <h3 class="topik-judul">🔹 Ringkasan</h3>
+    <div class="topik-penjelasan">
+    Factory Constructor adalah konstruktor khusus pada Dart yang digunakan untuk mengontrol pembuatan objek. Factory constructor dapat mengembalikan objek yang sudah ada, membuat objek baru, atau memilih subclass tertentu sesuai kebutuhan. Penggunaannya sangat bermanfaat untuk menerapkan pola seperti Singleton, Caching, Object Pooling, dan Subclass Selection. Dengan factory constructor, pembuatan objek menjadi lebih efisien, terstruktur, dan mudah dikelola dalam pengembangan aplikasi.
+</div>
+
+<!-- MODAL UNTUK DARTPAD -->
+<div id="dartpadModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeDartPad()">&times;</span>
+        <iframe id="dartpadIframe" src="" allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking" sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"></iframe>
+    </div>
+</div>
+
+<script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+document.onkeydown = function (e) {
+  if (e.keyCode == 123) return false; // F12
+  if (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) return false;
+  if (e.ctrlKey && e.keyCode == 85) return false; // Ctrl+U
+  if (e.ctrlKey && e.keyCode == 83) return false; // Ctrl+S
+};
+
+// buka dartpad
+function openDartPad(id) {
+    const modal = document.getElementById("dartpadModal");
+    const iframe = document.getElementById("dartpadIframe");
+
+    iframe.src = "https://dartpad.dev/embed-inline.html?id=" + id + "&theme=dark&run=true";
+    modal.style.display = "block";
+}
+
+// tutup dartpad
+function closeDartPad() {
+    const modal = document.getElementById("dartpadModal");
+    const iframe = document.getElementById("dartpadIframe");
+
+    iframe.src = "";
+    modal.style.display = "none";
+}
+
+// klik luar modal = tutup
+window.onclick = function(event) {
+  const modal = document.getElementById("dartpadModal");
+  if (event.target == modal) {
+      closeDartPad();
+  }
+};
+</script>
+
+</body>
+</html>
